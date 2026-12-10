@@ -1,7 +1,7 @@
 <mat-sidenav-container class="contenedor">
   <mat-sidenav #menu [mode]="esMovil() ? 'over' : 'side'" [opened]="!esMovil()" class="menu">
     <a class="marca" routerLink="/">
-      <span class="cruz" aria-hidden="true"></span>
+      <img class="logo" src="ilustraciones/icono.svg" alt="" width="34" height="34" />
       <span>
         <strong>FarmaStock</strong>
         <small>Gestión de catálogo</small>
@@ -20,6 +20,11 @@
         <mat-icon class="externo">open_in_new</mat-icon>
       </a>
     </nav>
+
+    <figure class="consejo">
+      <img src="ilustraciones/farmaceutico.svg" alt="" width="200" height="140" />
+      <figcaption>Revisa cada mañana los productos en rojo: son los que necesitan reposición.</figcaption>
+    </figure>
 
     <div class="usuario">
       <span class="avatar" aria-hidden="true">SV</span>

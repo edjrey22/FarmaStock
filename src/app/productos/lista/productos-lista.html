@@ -56,12 +56,15 @@
     <mat-progress-bar mode="indeterminate" [class.oculto]="!cargando()" />
 
     @if (error()) {
-      <p class="error" role="alert">
-        <mat-icon>cloud_off</mat-icon> {{ error() }}. Inicia la API con <code>npm run api</code> y vuelve a intentarlo.
-      </p>
+      <div class="estado" role="alert">
+        <img src="ilustraciones/sin-conexion.svg" alt="" width="240" height="160" />
+        <h2>No hay conexión con la API</h2>
+        <p>{{ error() }}. Inicia el servidor con <code>npm run api</code> y vuelve a intentarlo.</p>
+        <button mat-stroked-button (click)="reintentar()"><mat-icon>refresh</mat-icon> Reintentar</button>
+      </div>
     }
 
-    <div class="tabla">
+    <div class="tabla" [hidden]="error()">
       <table mat-table [dataSource]="dataSource">
         <ng-container matColumnDef="producto">
           <th mat-header-cell *matHeaderCellDef>Producto</th>
@@ -132,12 +135,17 @@
         <tr mat-row *matRowDef="let fila; columns: columnas" [class.fila-critica]="esCritico(fila)"></tr>
         <tr class="mat-row" *matNoDataRow>
           <td class="sin-datos" [attr.colspan]="columnas.length">
-            Ningún producto coincide con la búsqueda. Prueba con otro nombre o limpia los filtros.
+            <div class="estado">
+              <img src="ilustraciones/vacio.svg" alt="" width="240" height="160" />
+              <h2>Ningún producto coincide con la búsqueda</h2>
+              <p>Prueba con otro nombre o SKU, o quita los filtros.</p>
+              <button mat-stroked-button (click)="limpiarFiltros()">Limpiar filtros</button>
+            </div>
           </td>
         </tr>
       </table>
     </div>
 
-    <mat-paginator [pageSizeOptions]="[5, 10, 20]" [pageSize]="10" showFirstLastButtons aria-label="Páginas de productos" />
+    <mat-paginator [class.oculto-total]="error()" [pageSizeOptions]="[5, 10, 20]" [pageSize]="10" showFirstLastButtons aria-label="Páginas de productos" />
   </div>
 </section>

@@ -120,6 +120,10 @@ export class ProductosLista implements AfterViewInit {
     return dias <= 180;
   }
 
+  protected reintentar(): void {
+    this.refrescar$.next();
+  }
+
   protected verCriticos(): void {
     this.soloCriticos.setValue(!this.soloCriticos.value);
   }
