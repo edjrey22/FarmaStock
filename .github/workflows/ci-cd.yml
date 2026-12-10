@@ -1,0 +1,65 @@
+# Pipeline CI/CD de FarmaStock: pruebas -> compilación -> imagen Docker
+name: CI/CD FarmaStock
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # Job 1: pruebas unitarias con Jasmine en Chrome sin interfaz gráfica
+  test:
+    name: Pruebas unitarias (Jasmine)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Ejecutar pruebas en ChromeHeadless
+        run: npm test -- --watch=false --browsers=ChromeHeadless
+
+  # Job 2: compilación de producción (solo si las pruebas pasan)
+  build:
+    name: Compilación de producción
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Compilar Angular
+        run: npm run build -- --configuration=production
+      - uses: actions/upload-artifact@v4
+        with:
+          name: farmastock-dist
+          path: dist/farmastock/browser
+
+  # Job 3: construcción de la imagen Docker etiquetada con el hash del commit
+  docker:
+    name: Imagen Docker
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Construir imagen (lista para publicar en Docker Hub o GHCR)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          load: true
+          tags: |
+            farmastock:${{ github.sha }}
+            farmastock:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Verificar imagen
+        run: docker image ls farmastock
