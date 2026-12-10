@@ -1,0 +1,93 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "FarmaStock API",
+    "version": "1.0.0",
+    "description": "API REST fake (json-server) del módulo de Gestión de Catálogo y Abastecimiento de Farmacia."
+  },
+  "servers": [{ "url": "http://localhost:3000" }],
+  "tags": [{ "name": "Productos", "description": "Catálogo de productos" }],
+  "paths": {
+    "/productos": {
+      "get": {
+        "tags": ["Productos"],
+        "summary": "Listar y buscar productos",
+        "parameters": [
+          { "name": "q", "in": "query", "description": "Búsqueda de texto en todos los campos", "schema": { "type": "string" }, "example": "paracetamol" },
+          { "name": "categoria", "in": "query", "schema": { "type": "string" }, "example": "Analgésicos" },
+          { "name": "sku", "in": "query", "description": "Busca por SKU exacto (verificación de unicidad)", "schema": { "type": "string" } },
+          { "name": "activo", "in": "query", "schema": { "type": "boolean" } },
+          { "name": "_sort", "in": "query", "schema": { "type": "string" }, "example": "nombre" }
+        ],
+        "responses": {
+          "200": { "description": "Lista de productos", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Producto" } } } } }
+        }
+      },
+      "post": {
+        "tags": ["Productos"],
+        "summary": "Crear producto",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ProductoNuevo" } } } },
+        "responses": { "201": { "description": "Producto creado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Producto" } } } } }
+      }
+    },
+    "/productos/{id}": {
+      "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" }, "example": "101" }],
+      "get": {
+        "tags": ["Productos"],
+        "summary": "Obtener un producto",
+        "responses": { "200": { "description": "Producto", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Producto" } } } }, "404": { "description": "No encontrado" } }
+      },
+      "patch": {
+        "tags": ["Productos"],
+        "summary": "Actualizar producto (o desactivarlo con {\"activo\": false})",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ProductoCambios" } } } },
+        "responses": { "200": { "description": "Producto actualizado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Producto" } } } }, "404": { "description": "No encontrado" } }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Producto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "example": "101" },
+          "sku": { "type": "string", "pattern": "^[A-Z]{3}-\\d{4}$", "example": "MED-4821" },
+          "nombre": { "type": "string", "minLength": 4, "maxLength": 80, "example": "Paracetamol 500mg Caja x 20" },
+          "categoria": { "type": "string", "example": "Analgésicos" },
+          "costoCompra": { "type": "number", "example": 4.5 },
+          "precioVenta": { "type": "number", "example": 8.0 },
+          "stockActual": { "type": "integer", "example": 12 },
+          "stockMinimo": { "type": "integer", "example": 20 },
+          "esPerecedero": { "type": "boolean", "example": true },
+          "fechaVencimiento": { "type": "string", "format": "date", "nullable": true, "example": "2027-08-15" },
+          "activo": { "type": "boolean", "example": true }
+        }
+      },
+      "ProductoNuevo": {
+        "type": "object",
+        "required": ["sku", "nombre", "categoria", "costoCompra", "precioVenta", "stockMinimo", "esPerecedero"],
+        "properties": {
+          "sku": { "type": "string", "example": "VIT-7100" },
+          "nombre": { "type": "string", "example": "Vitamina D3 1000UI Frasco x 60" },
+          "categoria": { "type": "string", "example": "Vitaminas" },
+          "costoCompra": { "type": "number", "example": 15.0 },
+          "precioVenta": { "type": "number", "example": 26.0 },
+          "stockActual": { "type": "integer", "example": 0 },
+          "stockMinimo": { "type": "integer", "example": 10 },
+          "esPerecedero": { "type": "boolean", "example": true },
+          "fechaVencimiento": { "type": "string", "format": "date", "nullable": true, "example": "2028-06-30" },
+          "activo": { "type": "boolean", "example": true }
+        }
+      },
+      "ProductoCambios": {
+        "type": "object",
+        "properties": {
+          "nombre": { "type": "string" },
+          "precioVenta": { "type": "number", "example": 9.5 },
+          "stockMinimo": { "type": "integer" },
+          "activo": { "type": "boolean", "example": false }
+        }
+      }
+    }
+  }
+}

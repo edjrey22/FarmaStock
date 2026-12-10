@@ -1,0 +1,33 @@
+### Peticiones de prueba (extensión "REST Client" de VS Code: clic en "Send Request")
+@api = http://localhost:3000
+
+### Listar productos activos
+GET {{api}}/productos?activo=true&_sort=nombre
+
+### Buscar por texto y categoría
+GET {{api}}/productos?q=para&categoria=Analgésicos
+
+### Verificar si un SKU existe
+GET {{api}}/productos?sku=MED-4821
+
+### Crear producto
+POST {{api}}/productos
+Content-Type: application/json
+
+{
+  "sku": "VIT-7100", "nombre": "Vitamina D3 1000UI Frasco x 60", "categoria": "Vitaminas",
+  "costoCompra": 15, "precioVenta": 26, "stockActual": 0, "stockMinimo": 10,
+  "esPerecedero": true, "fechaVencimiento": "2028-06-30", "activo": true
+}
+
+### Actualizar precio
+PATCH {{api}}/productos/101
+Content-Type: application/json
+
+{ "precioVenta": 8.5 }
+
+### Borrado lógico (desactivar)
+PATCH {{api}}/productos/115
+Content-Type: application/json
+
+{ "activo": false }
