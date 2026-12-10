@@ -1,0 +1,11 @@
+node_modules
+dist
+.angular
+.git
+.github
+.vscode
+coverage
+*.log
+Dockerfile
+docker-compose.yml
+api.Dockerfile

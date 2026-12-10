@@ -1,0 +1,20 @@
+# Entorno local completo: app web en :8080 y API json-server en :3000
+#   docker compose up --build
+services:
+  web:
+    build: .
+    container_name: farmastock-web
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: .
+      dockerfile: api.Dockerfile
+    container_name: farmastock-api
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./db.json:/data/db.json # monta el archivo db.json local
