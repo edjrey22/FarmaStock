@@ -1,7 +1,7 @@
 // src/app/productos/lista/productos-lista.ts — Listado con búsqueda dinámica (RxJS)
 import { AfterViewInit, Component, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { AsyncPipe, CurrencyPipe, DatePipe } from '@angular/common';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
@@ -13,6 +13,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import {
@@ -20,16 +21,16 @@ import {
   map, of, startWith, switchMap, tap,
 } from 'rxjs';
 import { ProductosService } from '../productos.service';
-import { CATEGORIAS, Producto, esStockCritico } from '../../shared/producto.model';
+import { CATEGORIAS, IMAGEN_CATEGORIA, Producto, esStockCritico } from '../../shared/producto.model';
 import { ProductoDialogo, ProductoDialogoData } from '../dialogo/producto-dialogo';
 import { ConfirmarDialogo } from '../../shared/confirmar/confirmar-dialogo';
 
 @Component({
   selector: 'app-productos-lista',
   imports: [
-    ReactiveFormsModule, CurrencyPipe, DatePipe, MatTableModule, MatPaginatorModule, MatProgressBarModule,
+    ReactiveFormsModule, AsyncPipe, CurrencyPipe, DatePipe, MatTableModule, MatPaginatorModule, MatProgressBarModule,
     MatFormFieldModule, MatInputModule, MatSelectModule, MatSlideToggleModule, MatButtonModule,
-    MatIconModule, MatTooltipModule,
+    MatIconModule, MatTooltipModule, MatButtonToggleModule,
   ],
   templateUrl: './productos-lista.html',
   styleUrl: './productos-lista.scss',
@@ -43,6 +44,10 @@ export class ProductosLista implements AfterViewInit {
   protected readonly columnas = ['producto', 'categoria', 'costoCompra', 'precioVenta', 'stock', 'vencimiento', 'acciones'];
   protected readonly dataSource = new MatTableDataSource<Producto>([]);
   protected readonly esCritico = esStockCritico;
+  protected readonly imagen = IMAGEN_CATEGORIA;
+  /** Página actual del paginador: la usa la vista de tarjetas */
+  protected readonly paginaActual$ = this.dataSource.connect();
+  protected readonly vista = signal<'tabla' | 'tarjetas'>('tabla');
 
   // Filtros de la barra superior
   protected readonly busqueda = new FormControl('', { nonNullable: true });
@@ -55,6 +60,7 @@ export class ProductosLista implements AfterViewInit {
 
   // Banda de situación del inventario (se calcula sobre todo el catálogo activo)
   protected readonly resumen = signal({ activos: 0, criticos: 0, porVencer: 0, valor: 0 });
+  protected readonly porCategoria = signal<Record<string, number>>({});
 
   private readonly paginator = viewChild.required(MatPaginator);
   private readonly refrescar$ = new BehaviorSubject<void>(undefined);
@@ -98,14 +104,17 @@ export class ProductosLista implements AfterViewInit {
         switchMap(() => this.service.buscarProductos('', '', false).pipe(catchError(() => of<Producto[]>([])))),
         takeUntilDestroyed(),
       )
-      .subscribe((todos) =>
+      .subscribe((todos) => {
+        this.porCategoria.set(
+          todos.reduce<Record<string, number>>((acc, p) => ({ ...acc, [p.categoria]: (acc[p.categoria] ?? 0) + 1 }), {}),
+        );
         this.resumen.set({
           activos: todos.length,
           criticos: todos.filter(esStockCritico).length,
           porVencer: todos.filter((p) => this.vencePronto(p)).length,
           valor: todos.reduce((suma, p) => suma + p.stockActual * p.costoCompra, 0),
-        }),
-      );
+        });
+      });
   }
 
   /** Nivel del indicador: el stock mínimo queda marcado al 40 % de la barra */
@@ -118,6 +127,10 @@ export class ProductosLista implements AfterViewInit {
     if (!p.esPerecedero || !p.fechaVencimiento) return false;
     const dias = (new Date(p.fechaVencimiento).getTime() - Date.now()) / 86_400_000;
     return dias <= 180;
+  }
+
+  protected elegirCategoria(c: string): void {
+    this.categoria.setValue(this.categoria.value === c ? '' : c);
   }
 
   protected reintentar(): void {

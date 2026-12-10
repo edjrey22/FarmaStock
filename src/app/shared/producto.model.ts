@@ -29,3 +29,13 @@ export const CATEGORIAS = [
 /** Regla de negocio: alerta de punto de reorden */
 export const esStockCritico = (p: Pick<Producto, 'stockActual' | 'stockMinimo'>): boolean =>
   p.stockActual <= p.stockMinimo;
+
+/** Imagen ilustrada (diseñada en Figma) de cada categoría */
+export const IMAGEN_CATEGORIA: Record<string, string> = {
+  'Analgésicos': 'ilustraciones/categorias/analgesicos.svg',
+  'Antibióticos': 'ilustraciones/categorias/antibioticos.svg',
+  'Antialérgicos': 'ilustraciones/categorias/antialergicos.svg',
+  'Vitaminas': 'ilustraciones/categorias/vitaminas.svg',
+  'Cuidado personal': 'ilustraciones/categorias/cuidado-personal.svg',
+  'Material médico': 'ilustraciones/categorias/material-medico.svg',
+};

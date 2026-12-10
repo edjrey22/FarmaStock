@@ -1,0 +1,10 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M34 4H14C11.2386 4 9 6.23858 9 9V39C9 41.7614 11.2386 44 14 44H34C36.7614 44 39 41.7614 39 39V9C39 6.23858 36.7614 4 34 4Z" fill="#E3F1EC" stroke-width="2" stroke="#14302A"/>
+<path d="M14 5H34C36.6667 5 38 6.33333 38 9V12H10V9C10 6.33333 11.3333 5 14 5Z" fill="#0F7B5F"/>
+<path d="M10 12H38" stroke-width="2" stroke="#14302A"/>
+<path d="M18 24C20.2091 24 22 22.2091 22 20C22 17.7909 20.2091 16 18 16C15.7909 16 14 17.7909 14 20C14 22.2091 15.7909 24 18 24Z" fill="white" stroke-width="1.5" stroke="#14302A"/>
+<path d="M30 24C32.2091 24 34 22.2091 34 20C34 17.7909 32.2091 16 30 16C27.7909 16 26 17.7909 26 20C26 22.2091 27.7909 24 30 24Z" fill="white" stroke-width="1.5" stroke="#14302A"/>
+<path d="M18 34C20.2091 34 22 32.2091 22 30C22 27.7909 20.2091 26 18 26C15.7909 26 14 27.7909 14 30C14 32.2091 15.7909 34 18 34Z" fill="white" stroke-width="1.5" stroke="#14302A"/>
+<path d="M30 34C32.2091 34 34 32.2091 34 30C34 27.7909 32.2091 26 30 26C27.7909 26 26 27.7909 26 30C26 32.2091 27.7909 34 30 34Z" fill="white" stroke-width="1.5" stroke="#14302A"/>
+<path d="M17 39H31" stroke-width="2" stroke-linecap="round" stroke="#0F7B5F"/>
+</svg>
