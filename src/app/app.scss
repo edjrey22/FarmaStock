@@ -1,10 +1,60 @@
-.barra {
-  gap: 10px;
-  background: var(--mat-sys-primary);
-  color: var(--mat-sys-on-primary);
+.contenedor { height: 100%; background: var(--fs-papel); }
+
+.menu {
+  width: 256px;
+  border-right: 1px solid var(--fs-linea);
+  background: #fff;
+  ::ng-deep .mat-drawer-inner-container { display: flex; flex-direction: column; }
 }
-.marca { font-weight: 600; }
-.subtitulo { font: var(--mat-sys-body-medium); opacity: 0.85; }
-.espacio { flex: 1; }
-.rol { display: flex; align-items: center; gap: 6px; font: var(--mat-sys-label-large); }
-@media (max-width: 640px) { .subtitulo, .rol { display: none; } }
+
+.marca {
+  display: flex; align-items: center; gap: 12px;
+  padding: 22px 20px 18px; color: inherit; text-decoration: none;
+  strong { display: block; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }
+  small { color: var(--fs-tinta-2); }
+}
+
+// Cruz verde de farmacia dibujada con CSS
+.cruz {
+  position: relative; width: 30px; height: 30px; flex: none;
+  &::before, &::after {
+    content: ''; position: absolute; background: var(--fs-verde); border-radius: 3px;
+  }
+  &::before { left: 10px; top: 0; width: 10px; height: 30px; }
+  &::after { left: 0; top: 10px; width: 30px; height: 10px; }
+}
+
+nav { flex: 1; padding: 0 12px; }
+.grupo { margin: 18px 12px 6px; font-size: 0.75rem; font-weight: 500; color: var(--fs-tinta-2); }
+
+.enlace {
+  position: relative; display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: 8px; color: var(--fs-tinta); text-decoration: none;
+  font-weight: 500;
+  &:hover { background: var(--fs-papel); }
+  &.activo {
+    background: var(--fs-verde-suave); color: var(--fs-verde);
+    // pestaña lateral, como la ceja de una receta archivada
+    &::before {
+      content: ''; position: absolute; left: -12px; top: 8px; bottom: 8px;
+      width: 4px; border-radius: 0 4px 4px 0; background: var(--fs-verde);
+    }
+  }
+  .externo { margin-left: auto; font-size: 16px; width: 16px; height: 16px; color: var(--fs-tinta-2); }
+}
+
+.usuario {
+  display: flex; align-items: center; gap: 12px; margin: 12px; padding: 12px;
+  border-top: 1px solid var(--fs-linea);
+  strong { display: block; font-weight: 600; }
+  small { color: var(--fs-tinta-2); font-size: 0.75rem; }
+}
+.avatar {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--fs-tinta); color: #fff; font-size: 0.8125rem; font-weight: 600;
+}
+
+.barra-movil {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px;
+  height: 56px; padding: 0 8px; background: #fff; border-bottom: 1px solid var(--fs-linea);
+}

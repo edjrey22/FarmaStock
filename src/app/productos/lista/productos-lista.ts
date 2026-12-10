@@ -40,7 +40,7 @@ export class ProductosLista implements AfterViewInit {
   private readonly snackBar = inject(MatSnackBar);
 
   protected readonly categorias = CATEGORIAS;
-  protected readonly columnas = ['sku', 'nombre', 'categoria', 'costoCompra', 'precioVenta', 'stock', 'vencimiento', 'acciones'];
+  protected readonly columnas = ['producto', 'categoria', 'costoCompra', 'precioVenta', 'stock', 'vencimiento', 'acciones'];
   protected readonly dataSource = new MatTableDataSource<Producto>([]);
   protected readonly esCritico = esStockCritico;
 
@@ -52,7 +52,9 @@ export class ProductosLista implements AfterViewInit {
   protected readonly cargando = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly total = signal(0);
-  protected readonly criticos = signal(0);
+
+  // Banda de situación del inventario (se calcula sobre todo el catálogo activo)
+  protected readonly resumen = signal({ activos: 0, criticos: 0, porVencer: 0, valor: 0 });
 
   private readonly paginator = viewChild.required(MatPaginator);
   private readonly refrescar$ = new BehaviorSubject<void>(undefined);
@@ -87,9 +89,39 @@ export class ProductosLista implements AfterViewInit {
       .subscribe((productos) => {
         this.dataSource.data = productos;
         this.total.set(productos.length);
-        this.criticos.set(productos.filter(esStockCritico).length);
         this.cargando.set(false);
       });
+
+    // Resumen general: se recalcula al iniciar y cada vez que se guarda un cambio
+    this.refrescar$
+      .pipe(
+        switchMap(() => this.service.buscarProductos('', '', false).pipe(catchError(() => of<Producto[]>([])))),
+        takeUntilDestroyed(),
+      )
+      .subscribe((todos) =>
+        this.resumen.set({
+          activos: todos.length,
+          criticos: todos.filter(esStockCritico).length,
+          porVencer: todos.filter((p) => this.vencePronto(p)).length,
+          valor: todos.reduce((suma, p) => suma + p.stockActual * p.costoCompra, 0),
+        }),
+      );
+  }
+
+  /** Nivel del indicador: el stock mínimo queda marcado al 40 % de la barra */
+  protected nivel(p: Producto): number {
+    return Math.min(p.stockActual / (p.stockMinimo * 2.5), 1) * 100;
+  }
+
+  /** Perecederos que vencen en los próximos 6 meses */
+  protected vencePronto(p: Producto): boolean {
+    if (!p.esPerecedero || !p.fechaVencimiento) return false;
+    const dias = (new Date(p.fechaVencimiento).getTime() - Date.now()) / 86_400_000;
+    return dias <= 180;
+  }
+
+  protected verCriticos(): void {
+    this.soloCriticos.setValue(!this.soloCriticos.value);
   }
 
   ngAfterViewInit(): void {

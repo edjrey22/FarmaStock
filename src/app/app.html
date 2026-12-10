@@ -1,8 +1,42 @@
-<mat-toolbar class="barra">
-  <mat-icon>local_pharmacy</mat-icon>
-  <span class="marca">FarmaStock</span>
-  <span class="subtitulo">Panel de Administración de Catálogo</span>
-  <span class="espacio"></span>
-  <span class="rol"><mat-icon>admin_panel_settings</mat-icon> Supervisor</span>
-</mat-toolbar>
-<router-outlet />
+<mat-sidenav-container class="contenedor">
+  <mat-sidenav #menu [mode]="esMovil() ? 'over' : 'side'" [opened]="!esMovil()" class="menu">
+    <a class="marca" routerLink="/">
+      <span class="cruz" aria-hidden="true"></span>
+      <span>
+        <strong>FarmaStock</strong>
+        <small>Gestión de catálogo</small>
+      </span>
+    </a>
+
+    <nav aria-label="Menú principal">
+      <p class="grupo">Inventario</p>
+      <a class="enlace" routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }"
+         (click)="esMovil() && menu.close()">
+        <mat-icon>inventory_2</mat-icon> Catálogo de productos
+      </a>
+      <p class="grupo">Para desarrolladores</p>
+      <a class="enlace" [href]="swaggerUrl" target="_blank" rel="noopener">
+        <mat-icon>api</mat-icon> Documentación de la API
+        <mat-icon class="externo">open_in_new</mat-icon>
+      </a>
+    </nav>
+
+    <div class="usuario">
+      <span class="avatar" aria-hidden="true">SV</span>
+      <span>
+        <strong>Supervisor</strong>
+        <small>Puede crear y editar productos</small>
+      </span>
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="contenido">
+    @if (esMovil()) {
+      <header class="barra-movil">
+        <button mat-icon-button (click)="menu.toggle()" aria-label="Abrir menú"><mat-icon>menu</mat-icon></button>
+        <strong>FarmaStock</strong>
+      </header>
+    }
+    <router-outlet />
+  </mat-sidenav-content>
+</mat-sidenav-container>

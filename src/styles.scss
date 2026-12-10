@@ -1,39 +1,69 @@
-// Include theming for Angular Material with `mat.theme()`.
-// This Sass mixin will define CSS variables that are used for styling Angular Material
-// components according to the Material 3 design spec.
-// Learn more about theming and how to use it for your application's
-// custom components at https://material.angular.dev/guide/theming
+// FarmaStock — sistema visual
+// Paleta tomada del mundo farmacéutico: verde de la cruz, tinta verde oscura,
+// papel de receta frío, rojo de alerta y ámbar de frasco de medicina.
 @use '@angular/material' as mat;
+
+:root {
+  --fs-verde: #0f7b5f;
+  --fs-verde-suave: #e3f1ec;
+  --fs-tinta: #14302a;
+  --fs-tinta-2: #4b625b;
+  --fs-papel: #f4f7f5;
+  --fs-linea: #dce3e0;
+  --fs-alerta: #b42318;
+  --fs-alerta-suave: #fbe9e7;
+  --fs-ambar: #b7791f;
+  --fs-ambar-suave: #fbf1e1;
+  --fs-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
 
 html {
   height: 100%;
   @include mat.theme(
     (
       color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
+        primary: mat.$green-palette,
+        tertiary: mat.$orange-palette,
       ),
-      typography: Roboto,
+      typography: (
+        plain-family: 'IBM Plex Sans',
+        brand-family: 'IBM Plex Sans',
+      ),
       density: 0,
+    )
+  );
+  // Ajuste fino a los colores de la marca
+  @include mat.theme-overrides(
+    (
+      primary: var(--fs-verde),
+      on-surface: var(--fs-tinta),
+      on-surface-variant: var(--fs-tinta-2),
+      surface: #ffffff,
+      outline-variant: var(--fs-linea),
+      error: var(--fs-alerta),
     )
   );
 }
 
 body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
   color-scheme: light;
-
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
+  background-color: var(--fs-papel);
+  color: var(--fs-tinta);
   font: var(--mat-sys-body-medium);
-
-  // Reset the user agent margin.
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
   margin: 0;
   height: 100%;
 }
-/* You can add global styles to this file, and also import other style files */
+
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+// Tabla de alta densidad (patrón table-first)
+.mat-mdc-table { @include mat.table-density(-2); }
+.mat-mdc-paginator { @include mat.paginator-density(-2); }
+
+// Foco visible al navegar con teclado
+:focus-visible { outline: 2px solid var(--fs-verde); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
