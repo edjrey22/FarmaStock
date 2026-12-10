@@ -1,0 +1,10 @@
+.barra {
+  gap: 10px;
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+}
+.marca { font-weight: 600; }
+.subtitulo { font: var(--mat-sys-body-medium); opacity: 0.85; }
+.espacio { flex: 1; }
+.rol { display: flex; align-items: center; gap: 6px; font: var(--mat-sys-label-large); }
+@media (max-width: 640px) { .subtitulo, .rol { display: none; } }

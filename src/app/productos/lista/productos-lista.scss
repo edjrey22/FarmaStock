@@ -1,0 +1,26 @@
+.pagina { max-width: 1200px; margin: 0 auto; padding: 24px; }
+.encabezado {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  h1 { margin: 0; font: var(--mat-sys-headline-small); }
+  p { margin: 4px 0 0; color: var(--mat-sys-on-surface-variant); }
+}
+.txt-critico { color: var(--mat-sys-error); font-weight: 500; }
+.filtros {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 20px 0 12px;
+  .buscador { flex: 1 1 320px; }
+}
+.tabla-contenedor {
+  border: 1px solid var(--mat-sys-outline-variant); border-radius: 12px; overflow: auto;
+}
+mat-progress-bar.oculto { visibility: hidden; }
+.num { text-align: right; }
+.acciones { white-space: nowrap; text-align: right; }
+.badge {
+  display: inline-block; padding: 2px 10px; border-radius: 999px; font: var(--mat-sys-label-medium);
+  white-space: nowrap; background: #e3f5e8; color: #1b6b34;
+  &.critico { background: #fde7e7; color: #b3261e; }
+}
+.error {
+  display: flex; align-items: center; gap: 8px; margin: 12px 16px; color: var(--mat-sys-error);
+}
+.sin-datos { padding: 24px; text-align: center; color: var(--mat-sys-on-surface-variant); }
