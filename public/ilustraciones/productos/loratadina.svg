@@ -1,0 +1,30 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="100" cy="174" rx="74" ry="11" fill="#E3F1EC"/>
+<path d="M138 28L150 35V160L138 166Z" fill="#E3F1EC" stroke="#14302A" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="42" y="28" width="96" height="138" rx="3" fill="white" stroke="#14302A" stroke-width="2.5"/>
+<rect x="43.25" y="29.25" width="93.5" height="58.0" rx="2" fill="#E9B930"/>
+<path d="M42 87.2H138" stroke="#14302A" stroke-width="2.5"/>
+<rect x="43.25" y="150" width="93.5" height="14.75" rx="2" fill="#E9B930" opacity="0.35"/>
+<path d="M52 38H122" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<circle cx="68" cy="45" r="5.5" fill="white"/>
+<circle cx="75" cy="52" r="5.5" fill="white"/>
+<circle cx="68" cy="59" r="5.5" fill="white"/>
+<circle cx="61" cy="52" r="5.5" fill="white"/>
+<circle cx="68" cy="52" r="4" fill="#E9B930"/>
+<g transform="rotate(-10 129.0 132.0)">
+<rect x="96" y="88" width="66" height="88" rx="7" fill="#CFDAD6" stroke="#14302A" stroke-width="2.5"/>
+<rect x="100" y="92" width="58" height="80" rx="5" fill="#EEF2F0"/>
+<circle cx="115.8" cy="105.6" r="7" fill="white" stroke="#14302A" stroke-width="1.5"/>
+<path d="M112.3 105.6H119.3" stroke="#14302A" stroke-opacity="0.25" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="115.8" cy="132.0" r="7" fill="white" stroke="#14302A" stroke-width="1.5"/>
+<path d="M112.3 132.0H119.3" stroke="#14302A" stroke-opacity="0.25" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="115.8" cy="158.4" r="7" fill="white" stroke="#14302A" stroke-width="1.5"/>
+<path d="M112.3 158.4H119.3" stroke="#14302A" stroke-opacity="0.25" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="142.2" cy="105.6" r="7" fill="white" stroke="#14302A" stroke-width="1.5"/>
+<path d="M138.7 105.6H145.7" stroke="#14302A" stroke-opacity="0.25" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="142.2" cy="132.0" r="7" fill="white" stroke="#14302A" stroke-width="1.5"/>
+<path d="M138.7 132.0H145.7" stroke="#14302A" stroke-opacity="0.25" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="142.2" cy="158.4" r="7" fill="white" stroke="#14302A" stroke-width="1.5"/>
+<path d="M138.7 158.4H145.7" stroke="#14302A" stroke-opacity="0.25" stroke-width="1.5" stroke-linecap="round"/>
+</g>
+</svg>

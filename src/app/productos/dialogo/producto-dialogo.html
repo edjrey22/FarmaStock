@@ -1,4 +1,9 @@
-<h2 mat-dialog-title>{{ titulo }}</h2>
+<h2 mat-dialog-title class="titulo">
+  @if (data.producto) {
+    <img [src]="imagenDe(data.producto)" alt="" width="48" height="48" />
+  }
+  {{ titulo }}
+</h2>
 
 <mat-dialog-content>
   <form [formGroup]="form" id="form-producto" (ngSubmit)="guardar()">

@@ -13,7 +13,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { filter, merge } from 'rxjs';
 import { ProductosService } from '../productos.service';
 import { precioMayorQueCosto, skuUnicoValidator } from '../validadores';
-import { CATEGORIAS, Producto, ProductoInput } from '../../shared/producto.model';
+import { CATEGORIAS, Producto, ProductoInput, imagenDe } from '../../shared/producto.model';
 import { SKU_REGEX } from '../../shared/producto.schema';
 import { ConfirmarDialogo } from '../../shared/confirmar/confirmar-dialogo';
 
@@ -39,6 +39,7 @@ export class ProductoDialogo {
   protected readonly data = inject<ProductoDialogoData>(MAT_DIALOG_DATA);
 
   protected readonly categorias = CATEGORIAS;
+  protected readonly imagenDe = imagenDe;
   protected readonly modoEdicion = !!this.data.producto;
   protected readonly titulo = this.modoEdicion ? 'Editar Producto' : 'Nuevo Producto';
   protected readonly guardando = signal(false);

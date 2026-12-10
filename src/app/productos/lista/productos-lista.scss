@@ -81,8 +81,9 @@ mat-progress-bar.oculto { visibility: hidden; }
 .tabla { overflow-x: auto; border-top: 1px solid var(--fs-linea); }
 .producto { display: flex; align-items: center; gap: 12px; }
 .miniatura {
-  display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 10px;
-  background: var(--fs-verde-suave);
+  display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 10px;
+  background: var(--fs-papel); overflow: hidden;
+  img { width: 44px; height: 44px; }
 }
 .nombre { display: block; font-weight: 500; }
 .sku { font-family: var(--fs-mono); font-size: 0.75rem; color: var(--fs-tinta-2); }
@@ -128,8 +129,9 @@ mat-progress-bar.oculto { visibility: hidden; }
   .medidor { flex: 1; }
 }
 .tarjeta-img {
-  position: relative; display: grid; place-items: center; height: 112px; margin-bottom: 8px;
+  position: relative; display: grid; place-items: center; height: 150px; margin-bottom: 8px;
   border-radius: 10px; background: var(--fondo);
+  img { width: 130px; height: 130px; }
   .badge { position: absolute; top: 8px; left: 8px; background: #fff; }
 }
 .tarjeta-cat { font-size: 0.8125rem; color: var(--fs-tinta-2); }

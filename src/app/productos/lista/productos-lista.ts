@@ -21,7 +21,7 @@ import {
   map, of, startWith, switchMap, tap,
 } from 'rxjs';
 import { ProductosService } from '../productos.service';
-import { CATEGORIAS, IMAGEN_CATEGORIA, Producto, esStockCritico } from '../../shared/producto.model';
+import { CATEGORIAS, IMAGEN_CATEGORIA, Producto, esStockCritico, imagenDe } from '../../shared/producto.model';
 import { ProductoDialogo, ProductoDialogoData } from '../dialogo/producto-dialogo';
 import { ConfirmarDialogo } from '../../shared/confirmar/confirmar-dialogo';
 
@@ -45,6 +45,7 @@ export class ProductosLista implements AfterViewInit {
   protected readonly dataSource = new MatTableDataSource<Producto>([]);
   protected readonly esCritico = esStockCritico;
   protected readonly imagen = IMAGEN_CATEGORIA;
+  protected readonly imagenDe = imagenDe;
   /** Página actual del paginador: la usa la vista de tarjetas */
   protected readonly paginaActual$ = this.dataSource.connect();
   protected readonly vista = signal<'tabla' | 'tarjetas'>('tabla');

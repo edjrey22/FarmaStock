@@ -12,10 +12,12 @@ export interface Producto {
   esPerecedero: boolean;
   fechaVencimiento: string | null;
   activo: boolean;
+  /** Imagen del producto (ilustración); si falta se usa la de su categoría */
+  imagen?: string;
 }
 
 /** Datos que el formulario envía al crear o editar (sin id ni stockActual) */
-export type ProductoInput = Omit<Producto, 'id' | 'stockActual' | 'activo'>;
+export type ProductoInput = Omit<Producto, 'id' | 'stockActual' | 'activo' | 'imagen'>;
 
 export const CATEGORIAS = [
   'Analgésicos',
@@ -39,3 +41,6 @@ export const IMAGEN_CATEGORIA: Record<string, string> = {
   'Cuidado personal': 'ilustraciones/categorias/cuidado-personal.svg',
   'Material médico': 'ilustraciones/categorias/material-medico.svg',
 };
+
+export const imagenDe = (p: Pick<Producto, 'imagen' | 'categoria'>): string =>
+  p.imagen || IMAGEN_CATEGORIA[p.categoria] || 'ilustraciones/icono.svg';
